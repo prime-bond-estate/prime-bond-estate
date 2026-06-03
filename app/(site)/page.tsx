@@ -35,7 +35,7 @@ export default async function HomePage() {
       <section className="relative flex h-[calc(100vh-3rem)] min-h-[640px] items-center overflow-hidden pt-20">
         <div className="animate-hero-zoom absolute inset-0 bg-[url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&q=80')] bg-cover bg-center" />
         <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/60 to-background/80" />
-        <Container className="relative z-10 flex h-full items-center">
+        <Container className="relative z-10 flex h-full items-end pb-8 sm:items-center sm:pb-0">
           <div className="animate-fade-up w-full max-w-xl xl:max-w-2xl">
             <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/15 px-3.5 py-1.5">
               <Award className="size-3.5 text-primary" />

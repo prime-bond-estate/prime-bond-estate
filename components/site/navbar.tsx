@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/site/primitives";
@@ -39,6 +39,13 @@ export function Navbar() {
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
 
   const isActive = (href: string) =>
     href === "/" ? pathname === "/" : pathname.startsWith(href);
@@ -92,44 +99,76 @@ export function Navbar() {
         <button
           type="button"
           aria-label="Toggle menu"
-          className="text-foreground lg:hidden"
+          className="rounded-full border border-primary/30 bg-background/80 p-2 text-foreground backdrop-blur lg:hidden"
           onClick={() => setOpen((v) => !v)}
         >
           <Menu className="size-6" />
         </button>
       </Container>
 
-      {/* Mobile menu */}
-      {open && (
-        <div className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-7 bg-background lg:hidden">
+      <div
+        className={cn(
+          "fixed inset-0 z-50 bg-background/60 backdrop-blur-sm transition-opacity lg:hidden",
+          open ? "opacity-100" : "pointer-events-none opacity-0",
+        )}
+        onClick={() => setOpen(false)}
+      />
+      <aside
+        className={cn(
+          "fixed right-0 top-0 z-50 flex h-dvh w-[min(86vw,360px)] flex-col border-l border-border bg-card shadow-2xl transition-transform duration-300 lg:hidden",
+          open ? "translate-x-0" : "translate-x-full",
+        )}
+      >
+        <div className="flex items-center justify-between border-b border-border bg-gradient-to-r from-primary/5 to-primary/10 p-5">
+          <Logo />
           <button
             type="button"
             aria-label="Close menu"
-            className="absolute right-6 top-6 text-foreground"
+            className="rounded-full p-2 text-foreground transition-colors hover:bg-destructive/10 hover:text-destructive"
             onClick={() => setOpen(false)}
           >
-            <X className="size-7" />
+            <X className="size-5" />
           </button>
-          {NAV_LINKS.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              onClick={() => setOpen(false)}
-              className="font-heading text-3xl font-semibold text-foreground hover:text-primary"
-            >
-              {link.label}
-            </Link>
-          ))}
-          <Link
-            href="/admin/login"
-            onClick={() => setOpen(false)}
-            className="font-heading text-3xl font-semibold text-foreground hover:text-primary"
+        </div>
+        <nav className="flex-1 space-y-1 overflow-y-auto p-4">
+          {NAV_LINKS.map((link) => {
+            const active = isActive(link.href);
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setOpen(false)}
+                className={cn(
+                  "group flex items-center justify-between rounded-lg border border-transparent p-4 transition-all",
+                  active
+                    ? "border-primary/20 bg-primary/10 text-primary"
+                    : "text-foreground hover:border-border hover:bg-primary/5 hover:text-primary",
+                )}
+              >
+                <span className="font-heading text-xl font-semibold">
+                  {link.label}
+                </span>
+                <ArrowRight className="size-4 opacity-50 transition-transform group-hover:translate-x-1" />
+              </Link>
+            );
+          })}
+        </nav>
+        <div className="space-y-3 border-t border-border bg-gradient-to-r from-primary/5 to-primary/10 p-5">
+          <Button className="h-11 w-full" render={<Link href="/contact" />}>
+            Get in Touch <ArrowRight className="size-4" />
+          </Button>
+          <Button
+            variant="outline"
+            className="h-11 w-full border-primary/50 text-primary"
+            render={<Link href="/admin/login" />}
           >
             Admin
-          </Link>
-          <ThemeToggle />
+          </Button>
+          <div className="flex justify-center">
+            <ThemeToggle />
+          </div>
         </div>
-      )}
+      </aside>
     </header>
   );
 }
