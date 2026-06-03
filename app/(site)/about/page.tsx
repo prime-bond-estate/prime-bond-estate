@@ -1,0 +1,132 @@
+import Image from "next/image";
+import Link from "next/link";
+import {
+  Container,
+  PageHero,
+  SectionTitle,
+  Tag,
+} from "@/components/site/primitives";
+import { TEAM, VALUES } from "@/lib/content";
+
+export const metadata = {
+  title: "About Us",
+  description: "Nigeria's trusted name in premium real estate investments.",
+};
+
+const Breadcrumb = (
+  <div className="mb-4 flex items-center justify-center gap-2 text-xs uppercase tracking-wider text-muted-foreground">
+    <Link href="/" className="text-primary hover:underline">
+      Home
+    </Link>
+    / About Us
+  </div>
+);
+
+export default function AboutPage() {
+  return (
+    <>
+      <PageHero
+        title="About"
+        highlight="Prime Bond"
+        subtitle="Nigeria's trusted name in premium real estate investments"
+        breadcrumb={Breadcrumb}
+      />
+
+      <Container className="py-20">
+        <div className="mb-20 grid items-center gap-16 lg:grid-cols-2">
+          <Image
+            src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?w=800&q=80"
+            alt="About Prime Bond"
+            width={800}
+            height={500}
+            className="h-[500px] w-full rounded-md object-cover"
+          />
+          <div>
+            <Tag>Our Story</Tag>
+            <SectionTitle className="mb-6">
+              Built on Trust, Driven by{" "}
+              <em className="italic text-primary">Excellence</em>
+            </SectionTitle>
+            <p className="mb-4 leading-relaxed text-white/70">
+              Prime Bond Estates Limited was founded with a singular vision: to
+              make quality real estate investment accessible, transparent, and
+              stress-free for every Nigerian — whether at home or in the
+              diaspora.
+            </p>
+            <p className="mb-4 leading-relaxed text-white/70">
+              We operate in Lagos and Ogun State, the engine room of Nigeria&apos;s
+              economy, and have helped over 300 clients secure genuine land
+              titles and grow their wealth through strategic property
+              investments.
+            </p>
+            <p className="mb-8 leading-relaxed text-white/70">
+              Our tagline says it all:{" "}
+              <strong className="text-primary">
+                Prime Land. Prime Future. Prime Bond.
+              </strong>
+            </p>
+            <div className="flex flex-wrap gap-8">
+              {[
+                { num: "300+", label: "Happy Clients" },
+                { num: "500+", label: "Plots Sold" },
+                { num: "5+", label: "Estates" },
+              ].map((s) => (
+                <div key={s.label}>
+                  <div className="font-display text-4xl text-primary">
+                    {s.num}
+                  </div>
+                  <div className="text-xs uppercase tracking-wider text-muted-foreground">
+                    {s.label}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="text-center">
+          <Tag>Our Values</Tag>
+          <SectionTitle className="mb-12">What Sets Us Apart</SectionTitle>
+        </div>
+        <div className="mb-20 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {VALUES.map((v) => (
+            <div
+              key={v.name}
+              className="rounded-md border border-white/5 bg-card p-9 transition-all hover:-translate-y-1 hover:border-primary/30"
+            >
+              <div className="mb-4 text-3xl">{v.icon}</div>
+              <h3 className="mb-2.5 font-heading text-xl font-semibold">
+                {v.name}
+              </h3>
+              <p className="text-sm leading-relaxed text-muted-foreground">
+                {v.desc}
+              </p>
+            </div>
+          ))}
+        </div>
+
+        <div className="text-center">
+          <Tag>Our Team</Tag>
+          <SectionTitle className="mb-12">Meet the Experts</SectionTitle>
+        </div>
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {TEAM.map((m) => (
+            <div key={m.name} className="text-center">
+              <Image
+                src={m.img}
+                alt={m.name}
+                width={220}
+                height={280}
+                className="mb-4 h-[280px] w-full rounded-md border-2 border-primary/20 object-cover object-top"
+              />
+              <div className="font-heading text-lg font-semibold">{m.name}</div>
+              <div className="mt-1 text-xs uppercase tracking-wider text-primary">
+                {m.role}
+              </div>
+            </div>
+          ))}
+        </div>
+      </Container>
+    </>
+  );
+}
