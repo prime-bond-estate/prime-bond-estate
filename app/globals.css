@@ -101,6 +101,45 @@
   --sidebar-ring: #c9a84c;
 }
 
+.light {
+  --gold: #9f7620;
+  --gold-light: #c6922a;
+  --gold-dark: #6f4d0f;
+
+  --background: #fbfaf6;
+  --foreground: #17130a;
+  --card: #ffffff;
+  --card-foreground: #17130a;
+  --popover: #ffffff;
+  --popover-foreground: #17130a;
+  --primary: #9f7620;
+  --primary-foreground: #fffaf0;
+  --secondary: #f1eadc;
+  --secondary-foreground: #17130a;
+  --muted: #f5efe4;
+  --muted-foreground: #665f50;
+  --accent: #efe4cf;
+  --accent-foreground: #6f4d0f;
+  --destructive: #b42318;
+  --border: rgba(23, 19, 10, 0.12);
+  --input: rgba(23, 19, 10, 0.16);
+  --ring: #9f7620;
+  --chart-1: #9f7620;
+  --chart-2: #c6922a;
+  --chart-3: #6f4d0f;
+  --chart-4: #147d64;
+  --chart-5: #b42318;
+
+  --sidebar: #f5efe4;
+  --sidebar-foreground: #3c3528;
+  --sidebar-primary: #9f7620;
+  --sidebar-primary-foreground: #fffaf0;
+  --sidebar-accent: rgba(159, 118, 32, 0.1);
+  --sidebar-accent-foreground: #6f4d0f;
+  --sidebar-border: rgba(23, 19, 10, 0.1);
+  --sidebar-ring: #9f7620;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;
@@ -109,6 +148,11 @@
     @apply bg-background text-foreground;
     font-family: var(--font-body), system-ui, sans-serif;
   }
+}
+
+::selection {
+  background: color-mix(in oklch, var(--primary), transparent 20%);
+  color: var(--primary-foreground);
 }
 
 /* Brand utility helpers ------------------------------------------------ */

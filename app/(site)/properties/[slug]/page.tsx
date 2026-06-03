@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MapPin } from "lucide-react";
 import { Container } from "@/components/site/primitives";
+import { ContentIcon } from "@/components/site/content-icon";
 import { InquiryForm } from "@/components/forms/inquiry-form";
 import { getPropertyBySlug } from "@/lib/queries";
 
@@ -121,7 +122,7 @@ export default async function PropertyDetailPage({
               ))}
             </div>
 
-            <p className="mt-8 leading-relaxed text-white/70">
+            <p className="mt-8 leading-relaxed text-muted-foreground">
               {property.description}
             </p>
 
@@ -152,9 +153,9 @@ export default async function PropertyDetailPage({
                   {property.landmarks.map((l) => (
                     <li
                       key={l.label}
-                      className="flex items-center gap-3 border-b border-white/5 py-2.5 text-sm text-white/75"
+                      className="flex items-center gap-3 border-b border-border py-2.5 text-sm text-foreground/75"
                     >
-                      <span className="text-lg">{l.icon}</span>
+                      <ContentIcon name={l.icon} className="size-4 text-primary" />
                       {l.label}
                     </li>
                   ))}
@@ -181,3 +182,4 @@ export default async function PropertyDetailPage({
     </div>
   );
 }
+

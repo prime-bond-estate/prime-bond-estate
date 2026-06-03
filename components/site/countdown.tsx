@@ -17,11 +17,15 @@ const pad = (n: number) => String(n).padStart(2, "0");
 
 export function Countdown({ deadline }: { deadline: string }) {
   const target = new Date(deadline).getTime();
-  const [parts, setParts] = useState(() => diffParts(target));
+  const [parts, setParts] = useState({ d: 0, h: 0, m: 0, s: 0 });
 
   useEffect(() => {
+    const timeout = setTimeout(() => setParts(diffParts(target)), 0);
     const id = setInterval(() => setParts(diffParts(target)), 1000);
-    return () => clearInterval(id);
+    return () => {
+      clearTimeout(timeout);
+      clearInterval(id);
+    };
   }, [target]);
 
   const units = [
@@ -32,10 +36,10 @@ export function Countdown({ deadline }: { deadline: string }) {
   ];
 
   return (
-    <div className="flex justify-center gap-4 sm:gap-6">
+    <div className="grid grid-cols-4 justify-center gap-2 sm:flex sm:gap-6">
       {units.map((u) => (
         <div key={u.label} className="text-center">
-          <span className="font-display block min-w-[72px] rounded border border-primary/20 bg-card px-4 py-3 text-4xl text-foreground sm:text-5xl">
+          <span className="font-display block rounded border border-primary/20 bg-card px-2 py-3 text-3xl text-foreground sm:min-w-[72px] sm:px-4 sm:text-5xl">
             {pad(u.value)}
           </span>
           <span className="mt-1.5 block text-[10px] uppercase tracking-[0.2em] text-primary">

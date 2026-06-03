@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { Check } from "lucide-react";
+import { ContentIcon } from "@/components/site/content-icon";
 import { Container, PageHero } from "@/components/site/primitives";
 import { SERVICES_DETAILED } from "@/lib/content";
 
@@ -30,26 +32,27 @@ export default function ServicesPage() {
           {SERVICES_DETAILED.map((s) => (
             <div
               key={s.name}
-              className="rounded-md border border-white/5 bg-card p-10 transition-colors hover:border-primary/30"
+              className="rounded-md border border-border bg-card p-10 transition-colors hover:border-primary/30"
             >
-              <span className="mb-5 block text-4xl">{s.icon}</span>
+              <ContentIcon name={s.icon} className="mb-5 size-10 text-primary" />
               <h3 className="mb-3 font-heading text-xl font-semibold">
                 {s.name}
               </h3>
               <p className="mb-5 text-sm leading-relaxed text-muted-foreground">
                 {s.desc}
               </p>
-              <ul className="text-[13px] text-white/60">
+              <ul className="text-[13px] text-muted-foreground">
                 {s.points.map((p, i) => (
                   <li
                     key={p}
                     className={
                       i < s.points.length - 1
-                        ? "border-b border-white/5 py-1.5"
+                        ? "border-b border-border py-1.5"
                         : "py-1.5"
                     }
                   >
-                    ✓ {p}
+                    <Check className="mr-2 inline size-4 text-primary" />
+                    {p}
                   </li>
                 ))}
               </ul>
@@ -60,3 +63,4 @@ export default function ServicesPage() {
     </>
   );
 }
+

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Banknote, Copyright, Mail, MapPin } from "lucide-react";
 import { Container } from "@/components/site/primitives";
 import { COMPANY, NAV_LINKS } from "@/lib/content";
 
@@ -12,7 +13,7 @@ const propertyLinks = [
 
 export function Footer() {
   return (
-    <footer className="mt-auto border-t border-primary/15 bg-[#111] pt-20">
+    <footer className="mt-auto border-t border-primary/15 bg-muted pt-20">
       <Container>
         <div className="grid gap-12 md:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1fr]">
           <div>
@@ -78,24 +79,25 @@ export function Footer() {
             </h4>
             <div className="space-y-3 text-sm text-muted-foreground">
               <p className="flex gap-2">
-                <span className="text-primary">📍</span>
+                <MapPin className="mt-0.5 size-4 shrink-0 text-primary" />
                 {COMPANY.address}
               </p>
               <p className="flex gap-2">
-                <span className="text-primary">✉️</span>
+                <Mail className="mt-0.5 size-4 shrink-0 text-primary" />
                 {COMPANY.email}
               </p>
               <p className="flex gap-2">
-                <span className="text-primary">🏦</span>
+                <Banknote className="mt-0.5 size-4 shrink-0 text-primary" />
                 {COMPANY.bank}
               </p>
             </div>
           </div>
         </div>
 
-        <div className="mt-14 flex flex-wrap items-center justify-between gap-3 border-t border-white/5 py-6">
+        <div className="mt-14 flex flex-wrap items-center justify-between gap-3 border-t border-border py-6">
           <p className="text-xs text-muted-foreground">
-            © {new Date().getFullYear()} {COMPANY.name}. All rights reserved.
+            <Copyright className="mr-1 inline size-3" />
+            {new Date().getFullYear()} {COMPANY.name}. All rights reserved.
           </p>
           <span className="font-heading text-sm italic text-primary">
             {COMPANY.tagline}
@@ -105,3 +107,4 @@ export function Footer() {
     </footer>
   );
 }
+

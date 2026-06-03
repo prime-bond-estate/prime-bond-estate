@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   BarChart3,
+  ArrowLeft,
   Home,
   Inbox,
   LogOut,
@@ -28,8 +29,8 @@ export function AdminSidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="sticky top-0 flex h-screen flex-col border-r border-white/5 bg-[#111] py-8">
-      <div className="mb-5 flex items-center gap-3 border-b border-white/5 px-6 pb-7">
+    <aside className="sticky top-0 flex h-screen flex-col border-r border-border bg-muted py-8">
+      <div className="mb-5 flex items-center gap-3 border-b border-border px-6 pb-7">
         <span className="flex size-9 items-center justify-center rounded-sm bg-primary text-[13px] font-black text-primary-foreground">
           PB
         </span>
@@ -68,13 +69,13 @@ export function AdminSidebar() {
         })}
       </nav>
 
-      <div className="space-y-2 border-t border-white/5 px-6 pt-6">
+      <div className="space-y-2 border-t border-border px-6 pt-6">
         <Button
           variant="outline"
           className="w-full border-primary/40 text-xs uppercase tracking-wider text-primary hover:bg-primary hover:text-primary-foreground"
           render={<Link href="/" />}
         >
-          ← Exit to Website
+          <ArrowLeft className="size-4" /> Exit to Website
         </Button>
         <form action={signOutAdmin}>
           <Button
@@ -89,3 +90,4 @@ export function AdminSidebar() {
     </aside>
   );
 }
+

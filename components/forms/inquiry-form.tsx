@@ -1,6 +1,7 @@
 "use client";
 
 import { useTransition } from "react";
+import { MessageCircle } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { NativeSelect, TextArea, TextInput } from "@/components/ui/native";
@@ -46,7 +47,7 @@ export function InquiryForm({ propertyName }: { propertyName: string }) {
         rel="noopener noreferrer"
         className="flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#25D366] text-xs font-semibold uppercase tracking-wider text-white transition-colors hover:bg-[#1da851]"
       >
-        💬 Chat on WhatsApp
+        <MessageCircle className="size-4" /> Chat on WhatsApp
       </a>
     </form>
   );

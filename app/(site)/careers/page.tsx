@@ -39,7 +39,7 @@ export default function CareersPage() {
             <br />
             at Prime Bond
           </SectionTitle>
-          <p className="leading-relaxed text-white/70">
+          <p className="leading-relaxed text-muted-foreground">
             At Prime Bond Estates, we believe our team is our greatest asset.
             We&apos;re always looking for driven, passionate professionals who
             want to shape Nigeria&apos;s real estate landscape. We offer
@@ -52,7 +52,7 @@ export default function CareersPage() {
           {JOBS.map((job) => (
             <div
               key={job.title}
-              className="flex flex-wrap items-center justify-between gap-6 rounded-md border border-white/5 bg-card px-8 py-7 transition-colors hover:border-primary/30"
+              className="flex flex-wrap items-center justify-between gap-6 rounded-md border border-border bg-card px-8 py-7 transition-colors hover:border-primary/30"
             >
               <div>
                 <div className="mb-1.5 font-heading text-xl font-semibold">
@@ -91,3 +91,4 @@ export default function CareersPage() {
     </>
   );
 }
+

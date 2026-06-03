@@ -5,9 +5,9 @@ import { cn } from "@/lib/utils";
 import type { Property } from "@/lib/types";
 
 const badgeStyles: Record<Property["badge_type"], string> = {
-  promo: "bg-[#c0392b] text-white",
+  promo: "bg-[#c0392b] text-foreground",
   featured: "bg-primary text-primary-foreground",
-  sale: "border border-white/20 bg-[#1a1a1a] text-white",
+  sale: "border border-border bg-card text-foreground",
 };
 
 export function PropertyCard({ property }: { property: Property }) {
@@ -15,7 +15,7 @@ export function PropertyCard({ property }: { property: Property }) {
   return (
     <Link
       href={`/properties/${property.slug}`}
-      className="group overflow-hidden rounded-md border border-white/5 bg-card transition-all hover:-translate-y-2 hover:border-primary/40 hover:shadow-[0_30px_60px_rgba(0,0,0,0.5)]"
+      className="group overflow-hidden rounded-md border border-border bg-card transition-all hover:-translate-y-2 hover:border-primary/40 hover:shadow-[0_30px_60px_rgba(0,0,0,0.5)]"
     >
       <div className="relative h-60 overflow-hidden">
         {img && (
@@ -59,7 +59,7 @@ export function PropertyCard({ property }: { property: Property }) {
             </span>
           )}
         </div>
-        <div className="mt-4 flex items-center justify-between border-t border-white/5 pt-4 text-xs">
+        <div className="mt-4 flex items-center justify-between border-t border-border pt-4 text-xs">
           <span className="font-medium text-foreground">{property.size}</span>
           <span className="font-bold uppercase tracking-wider text-primary">
             {property.status}
@@ -69,3 +69,4 @@ export function PropertyCard({ property }: { property: Property }) {
     </Link>
   );
 }
+

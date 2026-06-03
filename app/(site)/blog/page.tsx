@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { Container, PageHero } from "@/components/site/primitives";
 import { getBlogPosts } from "@/lib/queries";
 
@@ -34,9 +35,10 @@ export default async function BlogPage() {
         {posts.length > 0 ? (
           <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
             {posts.map((post) => (
-              <article
+              <Link
                 key={post.id}
-                className="group overflow-hidden rounded-md border border-white/5 bg-card transition-all hover:-translate-y-1.5 hover:border-primary/30"
+                href={`/blog/${post.slug}`}
+                className="group overflow-hidden rounded-md border border-border bg-card transition-all hover:-translate-y-1.5 hover:border-primary/30"
               >
                 <div className="relative h-56 overflow-hidden">
                   <Image
@@ -63,10 +65,10 @@ export default async function BlogPage() {
                     {post.excerpt}
                   </p>
                   <span className="text-xs font-semibold uppercase tracking-wider text-primary">
-                    Read More →
+                    Read More <ArrowRight className="ml-1 inline size-4" />
                   </span>
                 </div>
-              </article>
+              </Link>
             ))}
           </div>
         ) : (
@@ -79,3 +81,4 @@ export default async function BlogPage() {
     </>
   );
 }
+

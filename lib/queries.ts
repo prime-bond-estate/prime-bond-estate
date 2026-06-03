@@ -1,4 +1,5 @@
 import { createClient } from "@/lib/supabase/server";
+import { FALLBACK_BLOG_POSTS, FALLBACK_PROPERTIES } from "@/lib/content";
 import type {
   BlogPost,
   Client,
@@ -26,9 +27,10 @@ export async function getProperties(category?: string): Promise<Property[]> {
     }
     const { data, error } = await query;
     if (error) throw error;
-    return (data as Property[]) ?? [];
+    const properties = (data as Property[]) ?? [];
+    return properties.length > 0 ? properties : getFallbackProperties(category);
   } catch {
-    return [];
+    return getFallbackProperties(category);
   }
 }
 
@@ -41,9 +43,12 @@ export async function getFeaturedProperties(): Promise<Property[]> {
       .eq("featured", true)
       .order("created_at", { ascending: true });
     if (error) throw error;
-    return (data as Property[]) ?? [];
+    const properties = (data as Property[]) ?? [];
+    return properties.length > 0
+      ? properties
+      : getFallbackProperties().filter((property) => property.featured);
   } catch {
-    return [];
+    return getFallbackProperties().filter((property) => property.featured);
   }
 }
 
@@ -58,9 +63,9 @@ export async function getPropertyBySlug(
       .eq("slug", slug)
       .maybeSingle();
     if (error) throw error;
-    return (data as Property) ?? null;
+    return (data as Property) ?? getFallbackPropertyBySlug(slug);
   } catch {
-    return null;
+    return getFallbackPropertyBySlug(slug);
   }
 }
 
@@ -72,9 +77,27 @@ export async function getBlogPosts(): Promise<BlogPost[]> {
       .select("*")
       .order("created_at", { ascending: false });
     if (error) throw error;
-    return (data as BlogPost[]) ?? [];
+    const posts = (data as BlogPost[]) ?? [];
+    return posts.length > 0 ? posts : getFallbackBlogPosts();
   } catch {
-    return [];
+    return getFallbackBlogPosts();
+  }
+}
+
+export async function getBlogPostBySlug(
+  slug: string,
+): Promise<BlogPost | null> {
+  try {
+    const supabase = await createClient();
+    const { data, error } = await supabase
+      .from("blog_posts")
+      .select("*")
+      .eq("slug", slug)
+      .maybeSingle();
+    if (error) throw error;
+    return (data as BlogPost) ?? getFallbackBlogPostBySlug(slug);
+  } catch {
+    return getFallbackBlogPostBySlug(slug);
   }
 }
 
@@ -90,6 +113,32 @@ export async function getInquiries(): Promise<Inquiry[]> {
   } catch {
     return [];
   }
+}
+
+function getFallbackProperties(category?: string): Property[] {
+  const properties = FALLBACK_PROPERTIES as unknown as Property[];
+  if (!category || category === "all") return properties;
+  return properties.filter((property) => property.category === category);
+}
+
+function getFallbackPropertyBySlug(slug: string): Property | null {
+  return (
+    (FALLBACK_PROPERTIES as unknown as Property[]).find(
+      (property) => property.slug === slug,
+    ) ?? null
+  );
+}
+
+function getFallbackBlogPosts(): BlogPost[] {
+  return FALLBACK_BLOG_POSTS as unknown as BlogPost[];
+}
+
+function getFallbackBlogPostBySlug(slug: string): BlogPost | null {
+  return (
+    (FALLBACK_BLOG_POSTS as unknown as BlogPost[]).find(
+      (post) => post.slug === slug,
+    ) ?? null
+  );
 }
 
 export async function getClients(): Promise<Client[]> {

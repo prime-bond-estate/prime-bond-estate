@@ -12,9 +12,10 @@ export default async function AdminPropertiesPage() {
       <AdminHeader title="All Properties">
         <AddPropertyDialog />
       </AdminHeader>
-      <div className="overflow-hidden rounded-md border border-white/5 bg-card">
+      <div className="overflow-hidden rounded-md border border-border bg-card">
         <PropertyTable properties={properties} />
       </div>
     </>
   );
 }
+

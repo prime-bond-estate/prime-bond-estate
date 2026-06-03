@@ -1,4 +1,13 @@
 import Link from "next/link";
+import {
+  ArrowRight,
+  Banknote,
+  Clock3,
+  Mail,
+  Map,
+  MapPin,
+  Phone,
+} from "lucide-react";
 import { Container, PageHero } from "@/components/site/primitives";
 import { ContactForm } from "@/components/forms/contact-form";
 import { COMPANY } from "@/lib/content";
@@ -18,16 +27,20 @@ const Breadcrumb = (
 );
 
 const details = [
-  { icon: "📍", label: "Office Address", value: COMPANY.address },
-  { icon: "📞", label: "Phone / WhatsApp", value: `${COMPANY.account} (Fidelity Bank)` },
-  { icon: "✉️", label: "Email", value: COMPANY.email },
+  { icon: MapPin, label: "Office Address", value: COMPANY.address },
   {
-    icon: "🕐",
+    icon: Phone,
+    label: "Phone / WhatsApp",
+    value: `${COMPANY.account} (Fidelity Bank)`,
+  },
+  { icon: Mail, label: "Email", value: COMPANY.email },
+  {
+    icon: Clock3,
     label: "Working Hours",
     value: "Monday – Saturday: 8am – 6pm · Sunday: By appointment",
   },
   {
-    icon: "🏦",
+    icon: Banknote,
     label: "Bank Account",
     value: `Prime Bond Estates Limited · ${COMPANY.bank}`,
   },
@@ -54,26 +67,29 @@ export default function ContactPage() {
               is available 6 days a week.
             </p>
             <ul>
-              {details.map((d) => (
-                <li
-                  key={d.label}
-                  className="flex items-start gap-4 border-b border-white/5 py-4 text-sm text-white/80"
-                >
-                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-primary/30 bg-primary/10 text-base text-primary">
-                    {d.icon}
-                  </span>
-                  <div>
-                    <strong className="block text-[11px] uppercase tracking-wider text-primary">
-                      {d.label}
-                    </strong>
-                    {d.value}
-                  </div>
-                </li>
-              ))}
+              {details.map((d) => {
+                const Icon = d.icon;
+                return (
+                  <li
+                    key={d.label}
+                    className="flex items-start gap-4 border-b border-border py-4 text-sm text-foreground/80"
+                  >
+                    <span className="flex size-10 shrink-0 items-center justify-center rounded-full border border-primary/30 bg-primary/10 text-base text-primary">
+                      <Icon className="size-5" />
+                    </span>
+                    <div>
+                      <strong className="block text-[11px] uppercase tracking-wider text-primary">
+                        {d.label}
+                      </strong>
+                      {d.value}
+                    </div>
+                  </li>
+                );
+              })}
             </ul>
           </div>
 
-          <div className="rounded-md border border-primary/15 bg-card p-11">
+          <div className="rounded-md border border-primary/15 bg-card p-6 sm:p-11">
             <h3 className="font-heading text-3xl font-semibold">
               Send a Message
             </h3>
@@ -89,8 +105,8 @@ export default function ContactPage() {
           <h3 className="mb-5 font-heading text-2xl font-semibold">
             Find Our Office
           </h3>
-          <div className="flex h-[420px] flex-col items-center justify-center rounded-md border border-white/5 bg-card text-center text-muted-foreground">
-            <div className="mb-4 text-6xl">🗺️</div>
+          <div className="flex h-[420px] flex-col items-center justify-center rounded-md border border-border bg-card text-center text-muted-foreground">
+            <Map className="mb-4 size-14 text-primary" />
             <p className="mb-2 text-base font-semibold text-foreground">
               Jane Haret Mall, Sangotedo, Lagos
             </p>
@@ -101,7 +117,7 @@ export default function ContactPage() {
               rel="noopener noreferrer"
               className="mt-5 inline-flex h-11 items-center rounded-lg bg-primary px-6 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/80"
             >
-              Open in Google Maps →
+              Open in Google Maps <ArrowRight className="ml-2 size-4" />
             </a>
           </div>
         </div>
@@ -109,3 +125,4 @@ export default function ContactPage() {
     </>
   );
 }
+

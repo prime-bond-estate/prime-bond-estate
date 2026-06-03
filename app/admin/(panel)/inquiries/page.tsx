@@ -18,7 +18,7 @@ export default async function AdminInquiriesPage() {
   return (
     <>
       <AdminHeader title="Inquiries" />
-      <div className="overflow-hidden rounded-md border border-white/5 bg-card">
+      <div className="overflow-hidden rounded-md border border-border bg-card">
         {inquiries.length === 0 ? (
           <p className="p-8 text-sm text-muted-foreground">
             No inquiries yet. Submissions from the property and contact forms
@@ -60,3 +60,4 @@ export default async function AdminInquiriesPage() {
     </>
   );
 }
+

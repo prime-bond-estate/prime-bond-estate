@@ -1,6 +1,7 @@
 "use client";
 
 import { useTransition } from "react";
+import { Mail } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import {
@@ -63,7 +64,13 @@ export function ContactForm() {
         />
       </div>
       <Button type="submit" disabled={pending} className="h-11 w-full">
-        {pending ? "Sending…" : "Send Message ✉️"}
+        {pending ? (
+          "Sending..."
+        ) : (
+          <>
+            Send Message <Mail className="size-4" />
+          </>
+        )}
       </Button>
     </form>
   );

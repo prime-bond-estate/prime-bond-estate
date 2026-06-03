@@ -16,7 +16,7 @@ export function StatusBadge({ status }: { status: string }) {
     <span
       className={cn(
         "inline-block rounded-sm px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider",
-        styles[key] ?? "bg-white/10 text-white/80",
+        styles[key] ?? "bg-white/10 text-foreground/80",
       )}
     >
       {status}
@@ -38,3 +38,4 @@ export function AdminHeader({
     </div>
   );
 }
+

@@ -18,7 +18,7 @@ export default async function AdminClientsPage() {
   return (
     <>
       <AdminHeader title="Clients" />
-      <div className="overflow-hidden rounded-md border border-white/5 bg-card">
+      <div className="overflow-hidden rounded-md border border-border bg-card">
         {clients.length === 0 ? (
           <p className="p-8 text-sm text-muted-foreground">No clients yet.</p>
         ) : (
@@ -53,3 +53,4 @@ export default async function AdminClientsPage() {
     </>
   );
 }
+

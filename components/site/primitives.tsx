@@ -56,7 +56,7 @@ export function PageHero({
   breadcrumb?: React.ReactNode;
 }) {
   return (
-    <section className="relative overflow-hidden border-b border-border bg-gradient-to-b from-[#111] to-background pt-40 pb-20 text-center">
+    <section className="relative overflow-hidden border-b border-border bg-gradient-to-b from-muted to-background px-4 pt-32 pb-16 text-center sm:pt-40 sm:pb-20">
       <Container>
         {breadcrumb}
         <h1 className="font-heading text-5xl font-semibold sm:text-6xl">
@@ -69,3 +69,4 @@ export function PageHero({
     </section>
   );
 }
+

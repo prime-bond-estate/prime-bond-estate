@@ -7,6 +7,7 @@ import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Container } from "@/components/site/primitives";
+import { ThemeToggle } from "@/components/site/theme-toggle";
 import { NAV_LINKS } from "@/lib/content";
 
 function Logo() {
@@ -72,6 +73,7 @@ export function Navbar() {
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
+          <ThemeToggle />
           <Button
             variant="outline"
             className="h-10 border-primary/60 px-5 text-xs uppercase tracking-wider text-primary hover:bg-primary hover:text-primary-foreground"
@@ -125,6 +127,7 @@ export function Navbar() {
           >
             Admin
           </Link>
+          <ThemeToggle />
         </div>
       )}
     </header>
