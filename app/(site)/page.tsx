@@ -12,6 +12,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { ContentIcon } from "@/components/site/content-icon";
 import { Container, SectionTitle, Tag } from "@/components/site/primitives";
+import { FadeIn, Stagger, StaggerItem } from "@/components/site/motion";
 import { Marquee } from "@/components/site/marquee";
 import { Countdown } from "@/components/site/countdown";
 import { PropertyCard } from "@/components/property/property-card";
@@ -36,7 +37,7 @@ export default async function HomePage() {
         <div className="animate-hero-zoom absolute inset-0 bg-[url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&q=80')] bg-cover bg-center" />
         <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/60 to-background/80" />
         <Container className="relative z-10 flex h-full items-end pb-8 sm:items-center sm:pb-0">
-          <div className="animate-fade-up w-full max-w-xl xl:max-w-2xl">
+          <FadeIn className="w-full max-w-xl xl:max-w-2xl">
             <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/15 px-3.5 py-1.5">
               <Award className="size-3.5 text-primary" />
               <span className="text-[10px] uppercase tracking-[0.18em] text-primary">
@@ -69,22 +70,21 @@ export default async function HomePage() {
                 Book Inspection
               </Button>
             </div>
-            <div className="animate-fade-up-delayed mx-auto mt-8 grid w-full max-w-3xl grid-cols-2 rounded border border-primary/20 bg-background/80 backdrop-blur-xl sm:grid-cols-4 sm:divide-x sm:divide-primary/20 lg:mt-10">
+            <Stagger className="mx-auto mt-8 grid w-full max-w-3xl grid-cols-2 rounded border border-primary/20 bg-background/80 backdrop-blur-xl sm:grid-cols-4 sm:divide-x sm:divide-primary/20 lg:mt-10">
               {HERO_STATS.map((s) => (
-                <div
-                  key={s.label}
-                  className="px-4 py-4 text-center sm:px-7 sm:py-5 lg:px-10"
-                >
-                  <div className="font-display text-3xl text-primary sm:text-4xl">
-                    {s.num}
+                <StaggerItem key={s.label}>
+                  <div className="px-4 py-4 text-center sm:px-7 sm:py-5 lg:px-10">
+                    <div className="font-display text-3xl text-primary sm:text-4xl">
+                      {s.num}
+                    </div>
+                    <div className="mt-1.5 text-[10px] uppercase tracking-wider text-muted-foreground sm:text-[11px]">
+                      {s.label}
+                    </div>
                   </div>
-                  <div className="mt-1.5 text-[10px] uppercase tracking-wider text-muted-foreground sm:text-[11px]">
-                    {s.label}
-                  </div>
-                </div>
+                </StaggerItem>
               ))}
-            </div>
-          </div>
+            </Stagger>
+          </FadeIn>
         </Container>
       </section>
 
@@ -93,7 +93,7 @@ export default async function HomePage() {
       {/* SEARCH */}
       <section className="bg-muted py-16">
         <Container>
-          <div className="flex flex-wrap items-end gap-4 rounded-md border border-primary/20 bg-card p-4">
+          <FadeIn className="flex flex-wrap items-end gap-4 rounded-md border border-primary/20 bg-card p-4">
             <div className="flex-1">
               <label className="mb-1.5 block text-[10px] uppercase tracking-[0.2em] text-primary">
                 Looking for
@@ -109,7 +109,7 @@ export default async function HomePage() {
             >
               <Search className="size-4" /> Browse Properties
             </Button>
-          </div>
+          </FadeIn>
         </Container>
       </section>
 
@@ -134,11 +134,13 @@ export default async function HomePage() {
             </Button>
           </div>
           {featured.length > 0 ? (
-            <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+            <Stagger className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
               {featured.map((p) => (
-                <PropertyCard key={p.id} property={p} />
+                <StaggerItem key={p.id}>
+                  <PropertyCard property={p} />
+                </StaggerItem>
               ))}
-            </div>
+            </Stagger>
           ) : (
             <p className="text-muted-foreground">
               Properties will appear here once your Supabase database is
@@ -151,64 +153,68 @@ export default async function HomePage() {
       {/* ABOUT STRIP */}
       <section className="bg-muted py-24">
         <Container>
-          <div className="grid items-center gap-16 lg:grid-cols-2">
-            <div className="relative">
-              <div className="relative h-[520px] overflow-hidden rounded-md">
-                <Image
-                  src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=800&q=80"
-                  alt="Prime Bond Estates"
-                  fill
-                  sizes="(min-width: 1024px) 50vw, 100vw"
-                  className="object-cover"
-                />
-              </div>
-              <div className="absolute -bottom-6 -right-6 rounded-md bg-primary px-8 py-7">
-                <div className="font-display text-5xl text-primary-foreground">
-                  5+
+          <Stagger className="grid items-center gap-16 lg:grid-cols-2">
+            <StaggerItem>
+              <div className="relative">
+                <div className="relative h-[520px] overflow-hidden rounded-md">
+                  <Image
+                    src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=800&q=80"
+                    alt="Prime Bond Estates"
+                    fill
+                    sizes="(min-width: 1024px) 50vw, 100vw"
+                    className="object-cover"
+                  />
                 </div>
-                <div className="text-[11px] font-bold uppercase tracking-wider text-primary-foreground/70">
-                  Years of Excellence
+                <div className="absolute -bottom-6 -right-6 rounded-md bg-primary px-8 py-7">
+                  <div className="font-display text-5xl text-primary-foreground">
+                    5+
+                  </div>
+                  <div className="text-[11px] font-bold uppercase tracking-wider text-primary-foreground/70">
+                    Years of Excellence
+                  </div>
                 </div>
               </div>
-            </div>
-            <div>
-              <Tag>About Prime Bond</Tag>
-              <SectionTitle className="mb-6">
-                We Build Trust.
-                <br />
-                <em className="italic text-primary">We Build Wealth.</em>
-              </SectionTitle>
-              <p className="mb-5 leading-relaxed text-muted-foreground">
-                Prime Bond Estates Limited is a premium Nigerian real estate
-                firm committed to connecting investors and homeowners with
-                high-value land and property opportunities in Lagos and Ogun
-                State.
-              </p>
-              <ul className="my-6 space-y-0">
-                {[
-                  "Instant Allocation Within 48 Hours",
-                  "Free Documentation on Select Properties",
-                  "Registered Survey & Deed of Assignment",
-                  "C of O In View on All Estates",
-                  "Client Satisfaction is Everything",
-                ].map((item) => (
-                  <li
-                    key={item}
-                    className="flex items-start gap-3 border-b border-border py-2.5 text-sm text-foreground/75"
-                  >
-                    <Check className="mt-0.5 size-4 shrink-0 text-primary" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              <Button
-                className="h-11 px-6 text-sm uppercase tracking-wider"
-                render={<Link href="/about" />}
-              >
-                Learn More About Us <ArrowRight className="size-4" />
-              </Button>
-            </div>
-          </div>
+            </StaggerItem>
+            <StaggerItem>
+              <div>
+                <Tag>About Prime Bond</Tag>
+                <SectionTitle className="mb-6">
+                  We Build Trust.
+                  <br />
+                  <em className="italic text-primary">We Build Wealth.</em>
+                </SectionTitle>
+                <p className="mb-5 leading-relaxed text-muted-foreground">
+                  Prime Bond Estates Limited is a premium Nigerian real estate
+                  firm committed to connecting investors and homeowners with
+                  high-value land and property opportunities in Lagos and Ogun
+                  State.
+                </p>
+                <ul className="my-6 space-y-0">
+                  {[
+                    "Instant Allocation Within 48 Hours",
+                    "Free Documentation on Select Properties",
+                    "Registered Survey & Deed of Assignment",
+                    "C of O In View on All Estates",
+                    "Client Satisfaction is Everything",
+                  ].map((item) => (
+                    <li
+                      key={item}
+                      className="flex items-start gap-3 border-b border-border py-2.5 text-sm text-foreground/75"
+                    >
+                      <Check className="mt-0.5 size-4 shrink-0 text-primary" />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+                <Button
+                  className="h-11 px-6 text-sm uppercase tracking-wider"
+                  render={<Link href="/about" />}
+                >
+                  Learn More About Us <ArrowRight className="size-4" />
+                </Button>
+              </div>
+            </StaggerItem>
+          </Stagger>
         </Container>
       </section>
 
@@ -253,23 +259,22 @@ export default async function HomePage() {
             <Tag>What We Offer</Tag>
             <SectionTitle>Comprehensive Real Estate Services</SectionTitle>
           </div>
-          <div className="grid gap-0.5 sm:grid-cols-2 lg:grid-cols-3">
+          <Stagger className="grid gap-0.5 sm:grid-cols-2 lg:grid-cols-3">
             {HOME_SERVICES.map((s) => (
-              <div
-                key={s.name}
-                className="group relative overflow-hidden bg-card p-10 transition-colors hover:bg-secondary"
-              >
-                <ContentIcon name={s.icon} className="mb-5 size-10 text-primary" />
-                <h3 className="mb-3 font-heading text-xl font-semibold">
-                  {s.name}
-                </h3>
-                <p className="text-sm leading-relaxed text-muted-foreground">
-                  {s.desc}
-                </p>
-                <span className="absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-primary transition-transform group-hover:scale-x-100" />
-              </div>
+              <StaggerItem key={s.name}>
+                <div className="group relative overflow-hidden bg-card p-10 transition-colors hover:bg-secondary">
+                  <ContentIcon name={s.icon} className="mb-5 size-10 text-primary" />
+                  <h3 className="mb-3 font-heading text-xl font-semibold">
+                    {s.name}
+                  </h3>
+                  <p className="text-sm leading-relaxed text-muted-foreground">
+                    {s.desc}
+                  </p>
+                  <span className="absolute inset-x-0 bottom-0 h-0.5 origin-left scale-x-0 bg-primary transition-transform group-hover:scale-x-100" />
+                </div>
+              </StaggerItem>
             ))}
-          </div>
+          </Stagger>
         </Container>
       </section>
 
@@ -280,39 +285,38 @@ export default async function HomePage() {
             <Tag>Client Testimonials</Tag>
             <SectionTitle>What Our Clients Say</SectionTitle>
           </div>
-          <div className="grid gap-6 md:grid-cols-3">
+          <Stagger className="grid gap-6 md:grid-cols-3">
             {TESTIMONIALS.map((t) => (
-              <div
-                key={t.name}
-                className="relative rounded-md border border-border bg-card p-9"
-              >
-                <span className="absolute right-6 top-4 font-heading text-7xl text-primary/20">
-                  &quot;
-                </span>
-                <div className="mb-3.5 flex gap-1 text-primary">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star
-                      key={i}
-                      className="size-4 fill-current"
-                      aria-hidden="true"
-                    />
-                  ))}
-                </div>
-                <p className="mb-6 text-[15px] italic leading-relaxed text-foreground/75">
-                  {t.text}
-                </p>
-                <div className="flex items-center gap-3.5">
-                  <span className="flex size-11 items-center justify-center rounded-full border-2 border-primary bg-primary/10 text-primary">
-                    <UserRound className="size-6" />
+              <StaggerItem key={t.name}>
+                <div className="relative rounded-md border border-border bg-card p-9">
+                  <span className="absolute right-6 top-4 font-heading text-7xl text-primary/20">
+                    &quot;
                   </span>
-                  <div>
-                    <div className="text-sm font-semibold">{t.name}</div>
-                    <div className="mt-0.5 text-xs text-primary">{t.role}</div>
+                  <div className="mb-3.5 flex gap-1 text-primary">
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <Star
+                        key={i}
+                        className="size-4 fill-current"
+                        aria-hidden="true"
+                      />
+                    ))}
+                  </div>
+                  <p className="mb-6 text-[15px] italic leading-relaxed text-foreground/75">
+                    {t.text}
+                  </p>
+                  <div className="flex items-center gap-3.5">
+                    <span className="flex size-11 items-center justify-center rounded-full border-2 border-primary bg-primary/10 text-primary">
+                      <UserRound className="size-6" />
+                    </span>
+                    <div>
+                      <div className="text-sm font-semibold">{t.name}</div>
+                      <div className="mt-0.5 text-xs text-primary">{t.role}</div>
+                    </div>
                   </div>
                 </div>
-              </div>
+              </StaggerItem>
             ))}
-          </div>
+          </Stagger>
         </Container>
       </section>
 

@@ -1,5 +1,6 @@
 import * as React from "react";
 import { cn } from "@/lib/utils";
+import { FadeIn } from "@/components/site/motion";
 
 /** Centered max-width content wrapper used across the site. */
 export function Container({
@@ -58,13 +59,15 @@ export function PageHero({
   return (
     <section className="relative overflow-hidden border-b border-border bg-gradient-to-b from-muted to-background px-4 pt-32 pb-16 text-center sm:pt-40 sm:pb-20">
       <Container>
-        {breadcrumb}
-        <h1 className="font-heading text-5xl font-semibold sm:text-6xl">
-          {title} {highlight && <span className="text-primary">{highlight}</span>}
-        </h1>
-        {subtitle && (
-          <p className="mt-4 text-muted-foreground">{subtitle}</p>
-        )}
+        <FadeIn>
+          {breadcrumb}
+          <h1 className="font-heading text-5xl font-semibold sm:text-6xl">
+            {title} {highlight && <span className="text-primary">{highlight}</span>}
+          </h1>
+          {subtitle && (
+            <p className="mt-4 text-muted-foreground">{subtitle}</p>
+          )}
+        </FadeIn>
       </Container>
     </section>
   );

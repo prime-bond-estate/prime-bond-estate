@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 import { Container } from "@/components/site/primitives";
+import { FadeIn, Stagger, StaggerItem } from "@/components/site/motion";
 import { PropertyCard } from "@/components/property/property-card";
 import { getProperties } from "@/lib/queries";
 import { PROPERTY_CATEGORIES } from "@/lib/types";
@@ -25,18 +26,20 @@ export default async function PropertiesPage({
     <>
       <section className="relative overflow-hidden border-b border-border bg-gradient-to-b from-muted to-background pt-40 pb-20 text-center">
         <Container>
-          <div className="mb-4 flex items-center justify-center gap-2 text-xs uppercase tracking-wider text-muted-foreground">
-            <Link href="/" className="text-primary hover:underline">
-              Home
-            </Link>
-            / Properties
-          </div>
-          <h1 className="font-heading text-5xl font-semibold sm:text-6xl">
-            Our <span className="text-primary">Properties</span>
-          </h1>
-          <p className="mt-4 text-muted-foreground">
-            Explore our curated portfolio of premium real estate investments
-          </p>
+          <FadeIn>
+            <div className="mb-4 flex items-center justify-center gap-2 text-xs uppercase tracking-wider text-muted-foreground">
+              <Link href="/" className="text-primary hover:underline">
+                Home
+              </Link>
+              / Properties
+            </div>
+            <h1 className="font-heading text-5xl font-semibold sm:text-6xl">
+              Our <span className="text-primary">Properties</span>
+            </h1>
+            <p className="mt-4 text-muted-foreground">
+              Explore our curated portfolio of premium real estate investments
+            </p>
+          </FadeIn>
         </Container>
       </section>
 
@@ -74,11 +77,13 @@ export default async function PropertiesPage({
       <section className="py-24">
         <Container>
           {properties.length > 0 ? (
-            <div className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
+            <Stagger className="grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
               {properties.map((p) => (
-                <PropertyCard key={p.id} property={p} />
+                <StaggerItem key={p.id}>
+                  <PropertyCard property={p} />
+                </StaggerItem>
               ))}
-            </div>
+            </Stagger>
           ) : (
             <p className="text-center text-muted-foreground">
               No properties found for this category.
