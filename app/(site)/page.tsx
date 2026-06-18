@@ -4,6 +4,7 @@ import {
   ArrowRight,
   Award,
   Check,
+  ChevronDown,
   Flame,
   Search,
   Star,
@@ -19,6 +20,7 @@ import { PropertyCard } from "@/components/property/property-card";
 import { NewsletterForm } from "@/components/forms/newsletter-form";
 import { getFeaturedProperties } from "@/lib/queries";
 import {
+  GOLDEN_MILE_MEDIA,
   HERO_STATS,
   HOME_SERVICES,
   PROMO_DEADLINE,
@@ -33,59 +35,65 @@ export default async function HomePage() {
   return (
     <>
       {/* HERO */}
-      <section className="relative flex h-[calc(100vh-3rem)] min-h-[640px] items-center overflow-hidden pt-20">
+      <section className="hero-grain relative flex min-h-[100svh] items-center overflow-hidden pt-24">
         <div className="animate-hero-zoom absolute inset-0 bg-[url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600&q=80')] bg-cover bg-center" />
-        <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/60 to-background/80" />
-        <Container className="relative z-10 flex h-full items-end pb-8 sm:items-center sm:pb-0">
-          <FadeIn className="w-full max-w-xl xl:max-w-2xl">
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/15 px-3.5 py-1.5">
-              <Award className="size-3.5 text-primary" />
-              <span className="text-[10px] uppercase tracking-[0.18em] text-primary">
+        <div className="hero-scrim absolute inset-0" />
+        <Container className="relative z-10 w-full py-16">
+          <FadeIn className="max-w-4xl">
+            <div className="mb-7 inline-flex items-center gap-3">
+              <span className="h-px w-10 bg-primary/60" />
+              <span className="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.3em] text-primary">
+                <Award className="size-3.5" />
                 Nigeria&apos;s Premium Real Estate Company
               </span>
             </div>
-            <h1 className="font-heading text-4xl font-bold leading-[0.96] sm:text-5xl lg:text-6xl xl:text-7xl">
+            <h1 className="text-hero font-heading font-bold text-foreground">
               Prime Land.
               <br />
-              <em className="italic text-primary">Prime Future.</em>
+              Prime Future.
               <br />
-              Prime Bond.
+              <em className="font-light italic text-primary">Prime Bond.</em>
             </h1>
-            <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground sm:text-base">
+            <p className="mt-7 max-w-xl text-base leading-relaxed text-foreground/70 sm:text-lg">
               Secure investments in high-value properties across Lagos and Ogun
-              State. Fast allocation, genuine documentation, peace of mind.
+              State — fast allocation, genuine documentation, and absolute peace
+              of mind.
             </p>
-            <div className="mt-7 flex flex-wrap gap-3">
+            <div className="mt-9 flex flex-wrap items-center gap-4">
               <Button
-                className="h-11 px-6 text-xs uppercase tracking-wider"
+                className="h-12 px-8 text-xs uppercase tracking-wider"
                 render={<Link href="/properties" />}
               >
                 Explore Properties <ArrowRight className="size-4" />
               </Button>
               <Button
                 variant="outline"
-                className="h-11 border-primary px-6 text-xs uppercase tracking-wider text-primary hover:bg-primary hover:text-primary-foreground"
+                className="h-12 border-primary/70 px-8 text-xs uppercase tracking-wider text-primary hover:bg-primary hover:text-primary-foreground"
                 render={<Link href="/contact" />}
               >
                 Book Inspection
               </Button>
             </div>
-            <Stagger className="mx-auto mt-8 grid w-full max-w-3xl grid-cols-2 rounded border border-primary/20 bg-background/80 backdrop-blur-xl sm:grid-cols-4 sm:divide-x sm:divide-primary/20 lg:mt-10">
+            <Stagger className="mt-14 grid max-w-3xl grid-cols-2 gap-x-8 gap-y-8 border-t border-primary/20 pt-8 sm:grid-cols-4">
               {HERO_STATS.map((s) => (
                 <StaggerItem key={s.label}>
-                  <div className="px-4 py-4 text-center sm:px-7 sm:py-5 lg:px-10">
-                    <div className="font-display text-3xl text-primary sm:text-4xl">
-                      {s.num}
-                    </div>
-                    <div className="mt-1.5 text-[10px] uppercase tracking-wider text-muted-foreground sm:text-[11px]">
-                      {s.label}
-                    </div>
+                  <div className="font-display text-4xl tabular-nums text-primary sm:text-5xl">
+                    {s.num}
+                  </div>
+                  <div className="mt-2 text-[11px] uppercase tracking-[0.18em] text-foreground/55">
+                    {s.label}
                   </div>
                 </StaggerItem>
               ))}
             </Stagger>
           </FadeIn>
         </Container>
+        <div className="absolute inset-x-0 bottom-6 z-10 hidden justify-center sm:flex">
+          <span className="flex flex-col items-center gap-2 text-[10px] uppercase tracking-[0.3em] text-foreground/40">
+            Scroll
+            <ChevronDown className="size-4 animate-bounce text-primary/70" />
+          </span>
+        </div>
       </section>
 
       <Marquee />
@@ -243,6 +251,22 @@ export default async function HomePage() {
           <div className="mb-9">
             <Countdown deadline={PROMO_DEADLINE} />
           </div>
+          <div className="mx-auto mb-9 grid max-w-4xl gap-2 sm:grid-cols-3">
+            {GOLDEN_MILE_MEDIA.images.map((src, index) => (
+              <div
+                key={src}
+                className="relative aspect-[16/10] overflow-hidden rounded-md border border-primary/20"
+              >
+                <Image
+                  src={src}
+                  alt={`Golden Mile Estate site inspection ${index + 1}`}
+                  fill
+                  sizes="(max-width: 640px) 100vw, 280px"
+                  className="object-cover"
+                />
+              </div>
+            ))}
+          </div>
           <Button
             className="h-12 px-10 text-sm uppercase tracking-wider"
             render={<Link href="/properties/golden-mile" />}
@@ -369,4 +393,3 @@ export default async function HomePage() {
     </>
   );
 }
-

@@ -251,3 +251,55 @@
   background: var(--gold);
   border-radius: 3px;
 }
+
+/* Exaggerated-minimalism display type ------------------------------------ */
+/* Fluid oversized headline used in the hero / statement sections. */
+.text-hero {
+  font-size: clamp(2.75rem, 8.5vw, 7rem);
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+}
+.text-statement {
+  font-size: clamp(2.25rem, 6vw, 4.5rem);
+  line-height: 1;
+}
+
+/* Cinematic hero overlay: keeps the brand background at the edges,
+   adds a vignette + bottom fade so text stays legible over the photo. */
+.hero-scrim {
+  background:
+    radial-gradient(125% 125% at 78% 0%, transparent 30%, rgba(0, 0, 0, 0.5) 100%),
+    linear-gradient(
+      to right,
+      var(--background) 0%,
+      color-mix(in oklch, var(--background), transparent 35%) 48%,
+      color-mix(in oklch, var(--background), transparent 70%) 100%
+    ),
+    linear-gradient(to top, var(--background) 3%, transparent 55%);
+}
+
+/* Subtle film grain for luxury texture (decorative, pointer-safe). */
+.hero-grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Accessibility: respect the user's reduced-motion preference (a11y audit) */
+@media (prefers-reduced-motion: reduce) {
+  .animate-hero-zoom,
+  .animate-fade-up,
+  .animate-fade-up-delayed,
+  .animate-marquee,
+  .animate-wa-float,
+  .animate-pulse-soft {
+    animation: none !important;
+  }
+  html {
+    scroll-behavior: auto !important;
+  }
+}

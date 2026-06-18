@@ -1,7 +1,6 @@
 import Link from "next/link";
 import {
   ArrowRight,
-  Banknote,
   Clock3,
   Mail,
   Map,
@@ -31,18 +30,13 @@ const details = [
   {
     icon: Phone,
     label: "Phone / WhatsApp",
-    value: `${COMPANY.account} (Fidelity Bank)`,
+    value: COMPANY.phone,
   },
   { icon: Mail, label: "Email", value: COMPANY.email },
   {
     icon: Clock3,
     label: "Working Hours",
     value: "Monday – Saturday: 8am – 6pm · Sunday: By appointment",
-  },
-  {
-    icon: Banknote,
-    label: "Bank Account",
-    value: `Prime Bond Estates Limited · ${COMPANY.bank}`,
   },
 ];
 

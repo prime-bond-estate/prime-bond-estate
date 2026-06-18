@@ -7,13 +7,12 @@ export const COMPANY = {
   name: "Prime Bond Estates Limited",
   shortName: "Prime Bond",
   tagline: "Prime Land. Prime Future. Prime Bond.",
-  whatsapp: "2345540073250",
-  whatsappUrl: "https://wa.me/2345540073250",
+  phone: "+234 813 814 5241",
+  whatsapp: "2348138145241",
+  whatsappUrl: "https://wa.me/2348138145241",
   email: "Primebondestates@gmail.com",
   address:
     "Jane Haret Mall, Opposite Arowolo Filling Station, Ogidan, Sangotedo, Lagos State",
-  bank: "5540073250 · Fidelity Bank",
-  account: "5540073250",
   mapQuery: "https://maps.google.com?q=Sangotedo+Lagos",
 };
 
@@ -220,6 +219,15 @@ export const CONTACT_SUBJECTS = [
 /** Promo countdown target (the original site counted down to this date). */
 export const PROMO_DEADLINE = "2026-06-12T23:59:59";
 
+export const GOLDEN_MILE_MEDIA = {
+  images: [
+    "/assets/golden-mile/allocation-marker.jpeg",
+    "/assets/golden-mile/estate-road-view.jpeg",
+    "/assets/golden-mile/site-boundary.jpeg",
+  ],
+  video: "/assets/golden-mile/site-inspection.mp4",
+} as const;
+
 export const FALLBACK_PROPERTIES = [
   {
     id: "fallback-golden-mile",
@@ -235,11 +243,7 @@ export const FALLBACK_PROPERTIES = [
     featured: true,
     badge: "PROMO",
     badge_type: "promo",
-    images: [
-      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80",
-      "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=900&q=80",
-      "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=900&q=80",
-    ],
+    images: [...GOLDEN_MILE_MEDIA.images],
     description:
       "A planned estate positioned for long-term appreciation, fast allocation, and verified documentation.",
     docs: ["Registered Survey", "Deed of Assignment", "C of O In View"],
@@ -249,62 +253,6 @@ export const FALLBACK_PROPERTIES = [
       { icon: "ShieldCheck", label: "Secure estate planning" },
     ],
     created_at: "2026-06-01T00:00:00.000Z",
-  },
-  {
-    id: "fallback-sangotedo-heights",
-    slug: "sangotedo-heights",
-    name: "Sangotedo Heights",
-    category: "apartment",
-    cat_label: "Apartment",
-    price: "₦42M",
-    old_price: null,
-    location: "Sangotedo, Lagos",
-    size: "2 Bedrooms",
-    status: "Selling",
-    featured: true,
-    badge: "FOR SALE",
-    badge_type: "sale",
-    images: [
-      "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?w=1200&q=80",
-      "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=900&q=80",
-      "https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=900&q=80",
-    ],
-    description:
-      "Modern apartments for homeowners and rental-income investors near key Lekki-Ajah demand zones.",
-    docs: ["Deed of Assignment", "Governor's Consent Processing"],
-    landmarks: [
-      { icon: "Building2", label: "Retail and business districts" },
-      { icon: "Car", label: "Easy commuter access" },
-    ],
-    created_at: "2026-06-02T00:00:00.000Z",
-  },
-  {
-    id: "fallback-ogidan-commercial",
-    slug: "ogidan-commercial-plots",
-    name: "Ogidan Commercial Plots",
-    category: "commercial",
-    cat_label: "Commercial",
-    price: "₦18M",
-    old_price: null,
-    location: "Ogidan, Sangotedo",
-    size: "300 SQM",
-    status: "Available",
-    featured: true,
-    badge: "FEATURED",
-    badge_type: "featured",
-    images: [
-      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=1200&q=80",
-      "https://images.unsplash.com/photo-1494526585095-c41746248156?w=900&q=80",
-      "https://images.unsplash.com/photo-1518005020951-eccb494ad742?w=900&q=80",
-    ],
-    description:
-      "Commercial land for shops, offices, and mixed-use investment near Prime Bond's operating base.",
-    docs: ["Registered Survey", "Deed of Assignment"],
-    landmarks: [
-      { icon: "Store", label: "High-traffic trade axis" },
-      { icon: "Landmark", label: "Near established businesses" },
-    ],
-    created_at: "2026-06-03T00:00:00.000Z",
   },
 ] as const;
 
