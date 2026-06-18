@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Banknote, Copyright, Mail, MapPin } from "lucide-react";
+import { Copyright, Mail, MapPin } from "lucide-react";
 import { Container } from "@/components/site/primitives";
 import { COMPANY, NAV_LINKS } from "@/lib/content";
 
@@ -85,10 +85,6 @@ export function Footer() {
               <p className="flex gap-2">
                 <Mail className="mt-0.5 size-4 shrink-0 text-primary" />
                 {COMPANY.email}
-              </p>
-              <p className="flex gap-2">
-                <Banknote className="mt-0.5 size-4 shrink-0 text-primary" />
-                {COMPANY.bank}
               </p>
             </div>
           </div>

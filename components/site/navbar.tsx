@@ -82,13 +82,7 @@ export function Navbar() {
 
         <div className="hidden items-center gap-3 lg:flex">
           <ThemeToggle />
-          <Button
-            variant="outline"
-            className="h-10 border-primary/60 px-5 text-xs uppercase tracking-wider text-primary hover:bg-primary hover:text-primary-foreground"
-            render={<Link href="/admin/login" />}
-          >
-            Admin
-          </Button>
+
           <Button
             className="h-10 px-5 text-xs uppercase tracking-wider"
             render={<Link href="/contact" />}
@@ -163,13 +157,7 @@ export function Navbar() {
                 <Button className="h-11 w-full" render={<Link href="/contact" />}>
                   Get in Touch <ArrowRight className="size-4" />
                 </Button>
-                <Button
-                  variant="outline"
-                  className="h-11 w-full border-primary/50 text-primary"
-                  render={<Link href="/admin/login" />}
-                >
-                  Admin
-                </Button>
+
                 <div className="flex justify-center">
                   <ThemeToggle />
                 </div>

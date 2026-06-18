@@ -139,7 +139,7 @@ values
     'golden-mile', 'Golden Mile Estate', 'estate', 'Estate · Land',
     '₦5,000,000', '₦6,500,000', 'Omu-Eleni, Ogun State', '500 SQM', 'Available', true,
     'PROMO', 'promo',
-    '["https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80","https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&q=80","https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=800&q=80"]'::jsonb,
+    '["/assets/golden-mile/allocation-marker.jpeg","/assets/golden-mile/estate-road-view.jpeg","/assets/golden-mile/site-boundary.jpeg"]'::jsonb,
     'Golden Mile Estate (Àgbègbè Wúrà) sits in Omu-Eleni Community, Ogun State, sharing boundary with Lagos State — right within the Lagos growth corridor. Surrounded by Grace Polytechnic, Sikiru Adetona College of Education, the Lagos State Logistics Food Hub, and the proposed Lagos American Film City. Fast appreciation, free documentation, 48-hour allocation.',
     '["Registered Survey","Deed of Assignment","C of O In View"]'::jsonb,
     '[{"icon":"🎬","label":"Lagos American Film City"},{"icon":"🍲","label":"Lagos State Logistics Food Hub"},{"icon":"🏫","label":"Grace Polytechnic, Omu"},{"icon":"🎓","label":"Sikiru Adetona College of Education, Omu"}]'::jsonb
